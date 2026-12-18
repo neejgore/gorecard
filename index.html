@@ -272,11 +272,16 @@
             <p class="year">2026 Holiday Edition</p>
             
             <div class="video-container">
-                <video controls playsinline preload="metadata">
-                    <source src="https://laawvvg0ibo2cfo0.public.blob.vercel-storage.com/YER2026.mp4" type="video/mp4">
+                <video id="card-video" controls playsinline preload="metadata" src="https://laawvvg0ibo2cfo0.public.blob.vercel-storage.com/YER2026.mp4#t=1">
                     Your browser does not support the video tag.
                 </video>
             </div>
+            <script>
+                const cardVideo = document.getElementById('card-video');
+                cardVideo.addEventListener('loadedmetadata', () => {
+                    if (cardVideo.currentTime < 1) cardVideo.currentTime = 1;
+                });
+            </script>
             
             <p class="subtitle">Wishing you joy, love, and laughter this holiday season ✨</p>
             <p class="archive-link"><a href="/2025/">View last year's card</a></p>
