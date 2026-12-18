@@ -9,15 +9,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --stripe-1: #c41e3a;
-            --stripe-2: #1a5f2a;
-            --stripe-3: #d4af37;
-            --stripe-4: #8b0000;
-            --stripe-5: #2d5a3d;
-            --stripe-6: #b8860b;
-            --stripe-7: #722f37;
-            --stripe-8: #355e3b;
-            --bg-base: #f6f1e8;
+            --stripe-1: #c41e3a; /* Cardinal red */
+            --stripe-2: #1a5f2a; /* Forest green */
+            --stripe-3: #d4af37; /* Metallic gold */
+            --stripe-4: #8b0000; /* Dark red */
+            --stripe-5: #2d5a3d; /* Pine green */
+            --stripe-6: #b8860b; /* Dark goldenrod */
+            --stripe-7: #722f37; /* Wine */
+            --stripe-8: #355e3b; /* Hunter green */
+            --bg-base: #faf7f2; /* Warm cream paper */
         }
 
         * {
@@ -33,139 +33,59 @@
             background: var(--bg-base);
         }
 
-        .sky {
+        /* Wrapping paper background */
+        .wrapping-paper {
             position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-            background:
-                radial-gradient(ellipse at 12% 18%, rgba(212, 175, 55, 0.42), transparent 46%),
-                radial-gradient(ellipse at 88% 12%, rgba(88, 64, 168, 0.28), transparent 42%),
-                radial-gradient(ellipse at 84% 82%, rgba(196, 30, 58, 0.24), transparent 44%),
-                radial-gradient(ellipse at 8% 86%, rgba(26, 95, 42, 0.3), transparent 46%),
-                radial-gradient(ellipse at 50% 50%, rgba(255, 250, 242, 0.2), transparent 55%),
-                var(--bg-base);
-        }
-
-        .portal {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: drift 22s ease-in-out infinite;
-        }
-
-        .portal-a {
-            width: 460px;
-            height: 460px;
-            left: -120px;
-            top: 8%;
-            background:
-                radial-gradient(circle, transparent 46%, rgba(212, 175, 55, 0.75) 49%, transparent 54%),
-                radial-gradient(circle, rgba(196, 30, 58, 0.16), transparent 62%);
-        }
-
-        .portal-b {
-            width: 340px;
-            height: 340px;
-            right: -60px;
-            top: 18%;
-            animation-delay: -7s;
-            background:
-                radial-gradient(circle, transparent 44%, rgba(126, 214, 196, 0.8) 48%, transparent 53%),
-                radial-gradient(circle, rgba(88, 64, 168, 0.18), transparent 64%);
-        }
-
-        .portal-c {
-            width: 520px;
-            height: 520px;
-            right: 6%;
-            bottom: -180px;
-            animation-delay: -13s;
-            background:
-                radial-gradient(circle, transparent 48%, rgba(196, 30, 58, 0.55) 51%, transparent 56%),
-                radial-gradient(circle, rgba(184, 134, 11, 0.16), transparent 62%);
-        }
-
-        .portal-d {
-            width: 280px;
-            height: 280px;
-            left: 10%;
-            bottom: 6%;
-            animation-delay: -4s;
-            background:
-                radial-gradient(circle, transparent 42%, rgba(26, 95, 42, 0.65) 46%, transparent 52%),
-                radial-gradient(circle, rgba(61, 126, 166, 0.16), transparent 64%);
-        }
-
-        @keyframes drift {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(18px, -22px, 0) scale(1.04); }
-        }
-
-        .universe {
-            position: absolute;
             top: 50%;
             left: 50%;
-            width: 240vmax;
-            height: 240vmax;
+            width: 300vmax;
+            height: 300vmax;
+            z-index: 0;
+            overflow: hidden;
+            background: var(--bg-base);
+            transform: translate(-50%, -50%) rotate(-45deg);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            pointer-events: none;
         }
 
-        .universe-hearth { transform: translate(-50%, -50%) rotate(-45deg); opacity: 0.78; }
-        .universe-aurora { transform: translate(-50%, -50%) rotate(26deg); opacity: 0.42; }
-        .universe-ember { transform: translate(-50%, -50%) rotate(68deg); opacity: 0.34; }
-
         .stripe {
-            width: max-content;
             white-space: nowrap;
             font-family: 'Playfair Display', serif;
             font-weight: 700;
             font-size: 18px;
             letter-spacing: 3px;
             text-transform: lowercase;
+            opacity: 0.85;
             height: 32px;
             line-height: 32px;
-            animation: scroll-stripe 46s linear infinite;
+            animation: scroll-stripe 30s linear infinite;
         }
-
-        .universe-aurora .stripe { animation-direction: reverse; }
-        .universe-ember .stripe { font-size: 15px; letter-spacing: 4px; }
 
         @keyframes scroll-stripe {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
-        .stripe span { padding: 0 25px; }
+        .stripe span {
+            padding: 0 25px;
+        }
 
-        .universe-hearth .stripe:nth-child(8n+1) { color: var(--stripe-1); animation-duration: 44s; }
-        .universe-hearth .stripe:nth-child(8n+2) { color: var(--stripe-2); animation-duration: 52s; animation-delay: -6s; }
-        .universe-hearth .stripe:nth-child(8n+3) { color: var(--stripe-3); animation-duration: 48s; animation-delay: -11s; }
-        .universe-hearth .stripe:nth-child(8n+4) { color: var(--stripe-4); animation-duration: 40s; animation-delay: -3s; }
-        .universe-hearth .stripe:nth-child(8n+5) { color: var(--stripe-5); animation-duration: 56s; animation-delay: -15s; }
-        .universe-hearth .stripe:nth-child(8n+6) { color: var(--stripe-6); animation-duration: 43s; animation-delay: -8s; }
-        .universe-hearth .stripe:nth-child(8n+7) { color: var(--stripe-7); animation-duration: 50s; animation-delay: -18s; }
-        .universe-hearth .stripe:nth-child(8n) { color: var(--stripe-8); animation-duration: 38s; animation-delay: -2s; }
+        /* Generate stripe colors and animation timing */
+        .stripe:nth-child(8n+1) { color: var(--stripe-1); animation-duration: 45s; }
+        .stripe:nth-child(8n+2) { color: var(--stripe-2); animation-duration: 42s; animation-delay: -5s; }
+        .stripe:nth-child(8n+3) { color: var(--stripe-3); animation-duration: 48s; animation-delay: -10s; }
+        .stripe:nth-child(8n+4) { color: var(--stripe-4); animation-duration: 40s; animation-delay: -15s; }
+        .stripe:nth-child(8n+5) { color: var(--stripe-5); animation-duration: 46s; animation-delay: -2s; }
+        .stripe:nth-child(8n+6) { color: var(--stripe-6); animation-duration: 43s; animation-delay: -8s; }
+        .stripe:nth-child(8n+7) { color: var(--stripe-7); animation-duration: 50s; animation-delay: -12s; }
+        .stripe:nth-child(8n) { color: var(--stripe-8); animation-duration: 38s; animation-delay: -18s; }
 
-        .universe-aurora .stripe:nth-child(6n+1) { color: #2f6f86; animation-duration: 62s; }
-        .universe-aurora .stripe:nth-child(6n+2) { color: #5c4d96; animation-duration: 54s; animation-delay: -9s; }
-        .universe-aurora .stripe:nth-child(6n+3) { color: #1f8a70; animation-duration: 70s; animation-delay: -4s; }
-        .universe-aurora .stripe:nth-child(6n+4) { color: #c4a35a; animation-duration: 58s; animation-delay: -14s; }
-        .universe-aurora .stripe:nth-child(6n+5) { color: #7a3e68; animation-duration: 66s; animation-delay: -7s; }
-        .universe-aurora .stripe:nth-child(6n) { color: #245c4a; animation-duration: 50s; animation-delay: -12s; }
-
-        .universe-ember .stripe:nth-child(6n+1) { color: #9a3412; animation-duration: 74s; }
-        .universe-ember .stripe:nth-child(6n+2) { color: #7c2d12; animation-duration: 68s; animation-delay: -10s; }
-        .universe-ember .stripe:nth-child(6n+3) { color: #a16207; animation-duration: 80s; animation-delay: -5s; }
-        .universe-ember .stripe:nth-child(6n+4) { color: #3f6212; animation-duration: 64s; animation-delay: -16s; }
-        .universe-ember .stripe:nth-child(6n+5) { color: #9f1239; animation-duration: 72s; animation-delay: -8s; }
-        .universe-ember .stripe:nth-child(6n) { color: #854d0e; animation-duration: 60s; animation-delay: -13s; }
-
+        /* Content container */
         .content {
             position: relative;
             z-index: 10;
@@ -177,12 +97,13 @@
             padding: 40px 20px;
         }
 
+        /* Video card */
         .video-card {
             position: relative;
             background: rgba(255, 255, 255, 0.95);
             border-radius: 20px;
             padding: 40px;
-            box-shadow:
+            box-shadow: 
                 0 25px 80px rgba(0, 0, 0, 0.15),
                 0 10px 30px rgba(0, 0, 0, 0.1),
                 inset 0 1px 0 rgba(255, 255, 255, 1);
@@ -223,7 +144,7 @@
         .video-container {
             position: relative;
             width: 100%;
-            padding-bottom: 56.25%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
             background: linear-gradient(135deg, var(--stripe-4), var(--stripe-7));
             border-radius: 12px;
             overflow: hidden;
@@ -284,6 +205,7 @@
             border-bottom-color: var(--stripe-1);
         }
 
+        /* Decorative ribbon */
         .ribbon {
             position: absolute;
             top: -10px;
@@ -307,6 +229,7 @@
             width: 0;
         }
 
+        /* Responsive */
         @media (max-width: 768px) {
             .video-card {
                 padding: 25px;
@@ -320,53 +243,34 @@
             .stripe {
                 font-size: 14px;
             }
-
-            .portal-a, .portal-c { display: none; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .stripe, .portal, .video-card {
-                animation: none;
-            }
         }
     </style>
 </head>
 <body>
-    <div class="sky" aria-hidden="true">
-        <div class="portal portal-a"></div>
-        <div class="portal portal-b"></div>
-        <div class="portal portal-c"></div>
-        <div class="portal portal-d"></div>
-        <div class="universe universe-hearth" id="universe-hearth"></div>
-        <div class="universe universe-aurora" id="universe-aurora"></div>
-        <div class="universe universe-ember" id="universe-ember"></div>
-    </div>
-
+    <!-- Wrapping paper background -->
+    <div class="wrapping-paper" id="wrapping-paper"></div>
+    
     <script>
-        const phrase = '<span>the gorecard™</span>'.repeat(28);
-        const universes = [
-            ['universe-hearth', 72],
-            ['universe-aurora', 48],
-            ['universe-ember', 40]
-        ];
-
-        for (const [id, count] of universes) {
-            const universe = document.getElementById(id);
-            for (let i = 0; i < count; i++) {
-                const stripe = document.createElement('div');
-                stripe.className = 'stripe';
-                stripe.innerHTML = phrase;
-                universe.appendChild(stripe);
-            }
+        // Generate stripes dynamically for full coverage
+        const wrapper = document.getElementById('wrapping-paper');
+        const text = '<span>the gorecard™</span>'.repeat(40);
+        const numStripes = 120; // Enough to cover large screens
+        
+        for (let i = 0; i < numStripes; i++) {
+            const stripe = document.createElement('div');
+            stripe.className = 'stripe';
+            stripe.innerHTML = text;
+            wrapper.appendChild(stripe);
         }
     </script>
 
+    <!-- Main content -->
     <div class="content">
         <div class="video-card">
             <div class="ribbon">2026</div>
             <h1>the gorecard™</h1>
             <p class="year">2026 Holiday Edition</p>
-
+            
             <div class="video-container">
                 <div class="video-placeholder">
                     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
@@ -376,12 +280,13 @@
                     <span>Video coming soon</span>
                 </div>
             </div>
-
+            
             <p class="subtitle">Wishing you joy, love, and laughter this holiday season ✨</p>
             <p class="archive-link"><a href="/2025/">View last year's card</a></p>
         </div>
     </div>
-
+    
+    <!-- Vercel Analytics -->
     <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
